@@ -1,0 +1,32 @@
+project_dir: "E:/vscode_codes/dl/project_translation/"
+data:
+  input_language: "en"
+  input_file: "data/train.en"
+  target_language: "zh"
+  target_file: "data/train.zh"
+  val_input_file: "data/valid_en.sgm"
+  val_target_file: "data/valid_zh.sgm"
+
+base:
+  seq_len: 512
+  max_en_len: 100
+  max_zh_len: 50
+  embedding_dim: 768
+  bert_zh_dir: "pretrained/bert_model_zh"
+  bert_en_dir: "pretrained/bert_model_en"
+
+train:
+  batch_size: 16  
+  num_epochs: 30
+  learning_rate: 0.0001
+  numberprocessors: 4
+  save_model_dir: "checkpoints"
+  shuffle: True
+
+model:
+  num_heads: 12
+  dropout: 0.1
+  forward_size: 2048
+  output_vocab_size: 21128
+  num_layers: 2
+  device: "gpu"
